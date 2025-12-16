@@ -44,6 +44,5 @@ jobs:
           DEPLOY_API_KEY: ${{ secrets.DEPLOY_API_KEY }} 
         run: |
           echo "Downloading artifact for deployment..."
-          # Eikhane secret key-ti mask (***) hoye thakbe 
           echo "Deployment using API Key: $DEPLOY_API_KEY"
           echo "Status: Application successfully deployed to simulated environment by Md Ramzan Ali."
