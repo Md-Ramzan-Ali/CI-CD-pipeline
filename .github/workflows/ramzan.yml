@@ -1,0 +1,49 @@
+name: Palindrome CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs: 
+  pipeline:
+    runs-on: ubuntu-latest
+    
+    steps:
+
+      - name: Source - Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Compiler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential 
+
+
+      - name: Build - Compile Application
+        run: |
+          mkdir -p build
+          gcc source/palindrome.c test/is_pal.c -o build/test_runner
+          echo "Build successful."
+
+
+      - name: Test - Run Automated Tests
+        run: ./build/test_runner
+
+
+      - name: Package/Artifact - Upload Build File
+        uses: actions/upload-artifact@v4
+        with:
+          name: palindrome-binary
+          path: build/test_runner
+
+
+      - name: Simulated Deploy
+        env:
+          DEPLOY_API_KEY: ${{ secrets.DEPLOY_API_KEY }} 
+        run: |
+          echo "Downloading artifact for deployment..."
+          # Eikhane secret key-ti mask (***) hoye thakbe 
+          echo "Deployment using API Key: $DEPLOY_API_KEY"
+          echo "Status: Application successfully deployed to simulated environment by Md Ramzan Ali."
